@@ -1,0 +1,24 @@
+# Автоматически генерируемые отчёты
+reports/
+
+# Книги и большие тексты (чужой контент, не храним в репозитории)
+books/
+*.epub
+*.pdf
+*.fb2
+
+# Служебные файлы Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Секреты и локальные настройки — НИКОГДА не в репозиторий
+.env
+secrets.json
+config.json
+users.json
+
+# Мусор Windows
+Thumbs.db
+Desktop.ini
