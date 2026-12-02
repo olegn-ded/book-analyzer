@@ -6,6 +6,7 @@ import os
 import re
 from datetime import datetime
 from collections import Counter
+import csv
 
 # === НАСТРОЙКИ ===
 LONG_SENTENCE_LIMIT = 60      # символов для "атмосферного" предложения
@@ -232,6 +233,19 @@ def save_report(source_filename, report_text):
         file.write(report_text)
     return path
 
+def save_csv(source_filename, top_words):
+    """Сохраняет топ слов в CSV — для Excel и других проектов"""
+    os.makedirs("reports", exist_ok=True)
+    base = os.path.splitext(os.path.basename(source_filename))[0]
+    stamp = datetime.now().strftime("%Y-%m-%d_%H-%M")
+    path = os.path.join("reports", f"words_{base}_{stamp}.csv")
+
+    with open(path, "w", encoding="utf-8-sig", newline="") as file:
+        writer = csv.writer(file, delimiter=";")
+        writer.writerow(["Слово", "Количество"])
+        writer.writerows(top_words)
+
+    return path
 
 def main():
     if len(sys.argv) < 2:
@@ -266,6 +280,8 @@ def main():
     report = build_report(filename, data)
     path = save_report(filename, report)
     print(f"\n✅ Полный отчёт сохранён: {path}")
+    csv_path = save_csv(filename, data["top_words"])
+    print(f"✅ Топ слов в CSV: {csv_path}")
     print("=" * 60)
 
 
